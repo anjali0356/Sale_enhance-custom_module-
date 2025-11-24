@@ -1,0 +1,21 @@
+<odoo>
+    <record id="group_sale_enhancement_manager" model="res.groups">
+        <field name="name">Sales Enhancement Manager</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+    </record>
+
+    <record id="group_sale_enhancement_user" model="res.groups">
+        <field name="name">Sales Enhancement User</field>
+        <field name="category_id" ref="base.module_category_sales_management"/>
+    </record>
+
+    <record id="sale_enhance_rule_read_only" model="ir.rule">
+        <field name="name">Sales User Read Only</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="groups" eval="[(4, ref('sale_enhancement.group_sale_enhancement_user'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+</odoo>
