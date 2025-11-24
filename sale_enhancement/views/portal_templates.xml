@@ -1,0 +1,26 @@
+<odoo>
+    <template id="portal_sale_inherit" inherit_id="sale.portal_my_orders">
+
+        <!-- Insert filters right after the portal search bar -->
+        <xpath expr="//t[@t-call='portal.portal_searchbar']" position="after">
+            <div class="mt-3 mb-3">
+                <label><b>Priority Filter</b></label>
+                <select name="priority" class="form-select mb-2">
+                    <option value="">All</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <label><b>Overdue</b></label>
+                <select name="overdue" class="form-select">
+                    <option value="">All</option>
+                    <option value="1">Overdue</option>
+                </select>
+            </div>
+        </xpath>
+
+    </template>
+</odoo>
+
+

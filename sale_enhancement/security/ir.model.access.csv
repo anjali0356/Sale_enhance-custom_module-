@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+sale_enh_manager,sale_enh_manager,model_sale_order,sale_enhancement.group_sale_enhancement_manager,1,1,1,1
+sale_enh_user,sale_enh_user,model_sale_order,sale_enhancement.group_sale_enhancement_user,1,0,0,0

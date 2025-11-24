@@ -1,0 +1,41 @@
+<odoo>
+    <record id="sale_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.enhanced</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <notebook position="inside">
+                <page string="Extra Info">
+                    <group>
+                        <field name="delivery_deadline"/>
+                        <field name="priority_level"/>
+                        <field name="customer_rating"/>
+                        <field name="is_deadline_overdue" readonly="1"/>
+                        <field name="deadline_delay_days" readonly="1"/>
+                    </group>
+                </page>
+            </notebook>
+
+        </field>
+    </record>
+    <record id="sale_order_tree_inherit" model="ir.ui.view">
+    <field name="name">sale.order.tree.enhanced</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_quotation_tree"/>
+    <field name="arch" type="xml">
+        <xpath expr="//tree" position="attributes">
+            <attribute name="decoration-danger">is_deadline_overdue == True</attribute>
+            <attribute name="decoration-warning">priority_level == 'high'</attribute>
+            <attribute name="decoration-success">priority_level == 'low'</attribute>
+        </xpath>
+
+        <!-- Add missing fields inside tree (invisible allowed) -->
+        <xpath expr="//tree" position="inside">
+            <field name="is_deadline_overdue" invisible="1"/>
+            <field name="priority_level" invisible="1"/>
+        </xpath>
+    </field>
+</record>
+
+</odoo>
